@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Index";
+    Layout = "MyLayout"; 
+}
+@model IEnumerable<Learner>
+<div class="ms-2 mx-2">
+    <h1> Learner List</h1>
+    @await Component.InvokeAsync("Major")
+    <div id="content ">
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Ma</th>
+                <th>Ten</th>
+                <th>Ho</th>
+                <th>Nganh</th>
+                <th>Ngay nhap hoc</th>
+                <th>Chuc nang</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var learner in Model)
+            {
+                <tr>
+                    <td>@learner.LearnerId</td>
+                    <td>@learner.FirstMidName</td>
+                    <td>@learner.LastName</td>
+                    <td>@learner.Major?.MajorName?? "Unknown"</td>
+                    <td>@learner.EnrollmentDate</td>
+                    <td> <a asp-action="Edit" asp-route-id="@learner.LearnerId">Edit </a>|<a asp-action="Delete" asp-route-id="@learner.LearnerId">Delete  </a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">Create New Student</a>
+</div>
+@section Scripts {
+    <script >
+        $("li").click(function(e){
+            var id=$(this).attr("id");
+            // alert(id);
+            $.ajax({
+                url: "learnerByMajorId",
+                data:{mid:id},
+                success: function(response){
+                    $("div#content").html(response);
+                }
+            });
+        });
+    </script>
+}

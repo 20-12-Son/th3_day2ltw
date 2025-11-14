@@ -1,0 +1,9 @@
+﻿@model IEnumerable<Major>
+<ul class="nav">
+    @foreach (var major in Model)
+{
+    <li class="nav-item" id="@major.MajorId">
+        <a class="nav-link">@major.MajorName</a>
+    </li>
+    }
+</ul>
