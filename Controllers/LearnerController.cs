@@ -53,13 +53,13 @@ namespace th3_day2ltw.Controllers
                 return View(learners);
             }
             else
-            {
-                var learners = db.Learners
+        {
+            var learners = db.Learners
                                  .Where(l => l.MajorId == mid)
-                                 .Include(l => l.Major)  // Bắt buộc Include để load Major
-                                 .ToList();
-                return View(learners);
-            }
+                             .Include(l => l.Major)  // Bắt buộc Include để load Major
+                             .ToList();
+            return View(learners);
+        }
             }
         public IActionResult Edit(int id)
         {
